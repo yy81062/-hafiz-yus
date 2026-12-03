@@ -1,0 +1,88 @@
+name: Hafiz Yusuf APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
+
+      - name: Node kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Web dosyalarini hazirla
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Kuran verisini indir ve uygulamaya göm
+        run: python3 fetch_data.py
+
+      - name: Bagimliliklari kur
+        run: |
+          npm install --no-audit --no-fund
+          npm install @capacitor-community/background-mode@^6.0.0 --no-audit --no-fund || echo "background-mode eklenemedi, onsuz devam"
+
+      - name: Android projesi olustur
+        run: npx cap add android
+
+      - name: Simgeleri olustur
+        run: |
+          pip install pillow
+          python make_icons.py
+
+      - name: Manifest izinleri
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<manifest #<manifest xmlns:tools="http://schemas.android.com/tools" #' $M
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/><uses-permission android:name="android.permission.WAKE_LOCK"/><uses-permission android:name="android.permission.POST_NOTIFICATIONS"/></manifest>#' $M
+          sed -i 's#</application>#<service android:name="de.appplant.cordova.plugin.background.ForegroundService" android:foregroundServiceType="mediaPlayback" android:exported="false" tools:node="merge"/></application>#' $M
+          cat $M
+
+      - name: Capacitor senkronla
+        run: npx cap sync android
+
+      - name: APK derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon || {
+            echo "Arka plan eklentisiyle derleme basarisiz, eklentisiz tekrar deneniyor"
+            cd ..
+            npm uninstall @capacitor-community/background-mode
+            npx cap sync android
+            cd android
+            ./gradlew assembleDebug --no-daemon
+          }
+
+      - name: APK adini duzenle
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Hafiz-Yusuf.apk
+
+      - name: APK dosyasini yukle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hafiz-Yusuf-APK
+          path: Hafiz-Yusuf.apk
+
+      - name: Release olustur (kolay indirme)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Hafiz Yusuf ${{ github.run_number }}
+          files: Hafiz-Yusuf.apk

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hafız Yusuf</title>
+<style>
+:root{--bg:#0f0f0f;--card:#1c1c1c;--tx:#fff;--sub:#9a9a9a;--ac:#4fb3bf;--bar:#1e3a40;--ln:#2a2a2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--bar)}
+.rb{width:48px;height:48px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ttl{text-align:center}.ttl b{font-size:22px}.ttl small{display:block;color:#ccc}
+.banner{display:none;gap:10px;align-items:center;padding:10px 16px;background:#1a2c30}
+.banner span{flex:1}.banner .go{color:var(--ac)}
+#list{flex:1;overflow:auto;padding:14px}
+.sh{color:var(--ac);font-size:18px;margin:6px 4px 12px;font-weight:600}
+.ay{border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:16px;background:#0e0e0e}
+.ay.on{border-color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.ci{width:40px;height:40px;border:1.5px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ci.done{background:#1f3b42;border-color:var(--ac)}.sp{flex:1}
+.ar{font-size:30px;line-height:2.2;direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic',serif}
+.tr{font-size:19px;line-height:1.5;margin:8px 0}
+.pl{background:#1b2f35;padding:6px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.dl{text-align:right}.dl span{display:inline-block;width:40px;height:40px;border-radius:50%;background:#35505a;line-height:40px;text-align:center}
+.pn{text-align:center;font-size:24px;margin:8px}
+.pb{display:flex;align-items:center;gap:10px}.pb input{flex:1;accent-color:#fff}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:8px;position:relative}
+.ctl .big{width:72px;height:72px;border-radius:50%;background:#111;font-size:30px}
+.ctl button{font-size:28px;min-width:56px;min-height:56px}
+.bd{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-size:14px;font-weight:700;display:none;align-items:center;justify-content:center}
+.pg{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;overflow:auto;padding-top:env(safe-area-inset-top,0px)}
+.pg.show{display:flex}
+.ph{display:flex;align-items:center;padding:12px 14px}.ph h2{flex:1;text-align:center;margin:0;padding-right:48px}
+.cd{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:20px;padding:18px 20px;margin:0 14px 14px;min-height:80px}
+.cd .ic{font-size:26px;width:36px;text-align:center}.cd .t{flex:1}.cd .t small{display:block;color:var(--sub);margin-top:4px;font-size:15px}
+.cd .t div{font-size:19px}
+.tg{width:62px;height:36px;border-radius:18px;background:#323c4a;position:relative}
+.tg::after{content:"";position:absolute;top:5px;left:6px;width:26px;height:26px;border-radius:50%;background:#999;transition:.2s}
+.tg.on{background:#1b5c60}.tg.on::after{left:30px;background:#fff}
+.modal{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:9;padding-top:calc(30px + env(safe-area-inset-top,0px))}
+.modal.show{display:flex}.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:25px}
+.tabs{display:none;gap:8px;margin:0 14px 10px}.tabs button{flex:1;padding:12px;border-radius:12px;background:var(--card);font-size:18px}.tabs button.on{background:var(--ac);color:#000;font-weight:700}
+.sb{margin:0 14px 8px;background:var(--card);border:0;border-radius:16px;padding:18px;color:#fff;font-size:20px}
+.mb{flex:1;overflow:auto;padding:0 14px 20px}
+.it{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--ln)}
+.it .n{min-width:34px;height:34px;border-radius:17px;background:#222;display:flex;align-items:center;justify-content:center;flex:none;padding:0 6px}
+.it .t{flex:1;font-size:20px}.it .t small{display:block;color:var(--sub);font-size:17px}
+.tag{padding:4px 12px;border-radius:6px;font-weight:600;font-size:16px}
+.V{background:#e0f5f2;color:#0a7a5c}.C{background:#fff1e0;color:#d9590b}
+.pop{position:fixed;background:#222;border-radius:12px;padding:6px;z-index:20;display:none;bottom:170px;left:14px}
+.pop button{display:block;padding:12px 22px;font-size:18px;width:100%;text-align:left}
+</style></head><body>
+<div class="hdr"><button class="rb" id="back" aria-label="geri">‹</button>
+<div class="ttl"><button id="sname"><b></b> ▾</button><small id="scount"></small></div>
+<button class="rb" id="gear" aria-label="ayarlar">⚙</button></div>
+<div class="banner" id="banner"><span id="bt"></span><button class="go" id="bgo"></button><button id="bx">✕</button></div>
+<div id="list"></div>
+<div class="pl">
+<div class="dl"><span id="dlcur" role="button" aria-label="indir">⤓</span></div>
+<div class="pn" id="pn"></div>
+<div class="pb"><span id="t1">00:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1"><span id="t2">00:00</span></div>
+<div class="ctl"><button id="spd">1x</button><button id="prev" aria-label="önceki ayet">⏮</button>
+<button class="big" id="pp" aria-label="oynat/duraklat">▶</button>
+<button id="next" aria-label="sonraki ayet">⏭</button>
+<button id="rep" aria-label="tekrar">🔁<span class="bd" id="bd">1</span></button></div></div>
+<div class="pop" id="pop"></div>
+<div class="pg" id="set"><div class="ph"><button class="rb" id="sback">‹</button><h2 data-i="settings"></h2></div><div id="cards"></div></div>
+<div class="modal" id="m"><div class="mh"><span id="mt"></span><button id="mx">✕</button></div>
+<div class="tabs" id="tabs"><button id="tb1"></button><button id="tb2"></button></div>
+<input class="sb" id="q"><div class="mb" id="mb"></div></div>
+<audio id="au" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s);
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const I={
+tr:{settings:"Ayarlar",auto:"Ayetleri otomatik oynat",autoS:"Testiniz başladığında ayetler otomatik olarak oynatılsın",awake:"Ekranı açık tut",awakeS:"Uygulamayı kullanırken ekranın kapanmasını önleyin",qari:"Kâri seçin",dl:"Ses indirmeleri",dlS:"Çevrimdışı tilavet dinlemek için ses dosyalarını yönetin",lang:"Dil",tr:"Translation",prog:"Okuma ilerlemesi takibi",progV:"Otomatik",notif:"Bildirimler",notifV:"Bildirim saati: 09:00",bug:"Sorun bildirin veya yeni özellik isteyin",bugS:"Bizimle iletişime geçin",web:"Resmî web sitesi",webS:"Web sitemizi ziyaret edin",com:"Topluluğumuza katılın",comS:"Sohbetlere katılın ve destek alın",rate:"Bizi değerlendirin",rateS:"Uygulama mağazasında bize 5 yıldız verin",pick:"Favori kârinizi seçin",search:"Kâri ara...",verses:"ayet",surah:"Sure veya cüz ara...",surahs:"Sureler",juzs:"Cüzler",juz:"Cüz"},
+en:{settings:"Settings",auto:"Autoplay verses",autoS:"Play verses automatically when your session starts",awake:"Keep screen on",awakeS:"Prevent the screen from turning off while using the app",qari:"Choose reciter",dl:"Audio downloads",dlS:"Manage audio files for offline listening",lang:"Language",tr:"Translation",prog:"Reading progress tracking",progV:"Automatic",notif:"Notifications",notifV:"Notification time: 09:00",bug:"Report an issue or request a feature",bugS:"Contact us",web:"Official website",webS:"Visit our website",com:"Join our community",comS:"Join the conversation and get support",rate:"Rate us",rateS:"Give us 5 stars on the app store",pick:"Choose your favorite reciter",search:"Search reciter...",verses:"verses",surah:"Search surah or juz...",surahs:"Surahs",juzs:"Juz",juz:"Juz"},
+ar:{settings:"الإعدادات",auto:"تشغيل الآيات تلقائيًا",autoS:"تشغيل الآيات تلقائيًا عند بدء الجلسة",awake:"إبقاء الشاشة مضاءة",awakeS:"منع إطفاء الشاشة أثناء استخدام التطبيق",qari:"اختر القارئ",dl:"تحميلات الصوت",dlS:"إدارة الملفات الصوتية للاستماع دون اتصال",lang:"اللغة",tr:"الترجمة",prog:"تتبع تقدم القراءة",progV:"تلقائي",notif:"الإشعارات",notifV:"وقت الإشعار: 09:00",bug:"أبلغ عن مشكلة أو اطلب ميزة",bugS:"تواصل معنا",web:"الموقع الرسمي",webS:"زر موقعنا",com:"انضم إلى مجتمعنا",comS:"انضم إلى النقاش واحصل على الدعم",rate:"قيّمنا",rateS:"امنحنا 5 نجوم في المتجر",pick:"اختر قارئك المفضل",search:"ابحث عن قارئ...",verses:"آية",surah:"ابحث عن سورة أو جزء...",surahs:"السور",juzs:"الأجزاء",juz:"الجزء"}};
+const LANGS=[["tr","Türkçe"],["ar","العربية"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["id","Bahasa Indonesia"],["ur","اردو"],["fa","فارسی"],["ru","Русский"],["zh","中文"],["bn","বাংলা"],["hi","हिन्दी"],["az","Azərbaycanca"],["it","Italiano"],["nl","Nederlands"],["pt","Português"],["ms","Bahasa Melayu"],["sq","Shqip"],["bs","Bosanski"]];
+const Q=[["Abdullah Basfar","عبد الله بصفر","V","e:Abdullah_Basfar_192kbps"],["Abdul Basit","عبد الباسط عبد الصمد المرتل","V","e:Abdul_Basit_Murattal_192kbps"],["Abdurrahmaan As-Sudais","عبدالرحمن السديس","V","e:Abdurrahmaan_As-Sudais_192kbps"],["Abu Bakr Ash-Shaatree","أبو بكر الشاطري","V","e:Abu_Bakr_Ash-Shaatree_128kbps"],["Ahmad Sulaiman","أحمد سليمان","C",""],["Alafasy","مشاري العفاسي","V","e:Alafasy_128kbps"],["Ayman Sowaid","أيمن سويد","V","e:Ayman_Sowaid_64kbps"],["Chinese","中文","V","c:zh.chinese"],["Elmir Kuliev 2 by 1MuslimApp","","V","c:ru.kuliev-audio-2"],["Elmir Kuliev by 1MuslimApp","","V","c:ru.kuliev-audio"],["Fooladvand - Hedayatfar","","C","c:fa.hedayatfarfooladvand"],["Hudhaify","علي بن عبدالرحمن الحذيفي","V","e:Hudhaify_128kbps"],["Ibrahim Akhdar","إبراهيم الأخضر","V","e:Ibrahim_Akhdar_32kbps"],["Maher Al Muaiqly","ماهر المعيقلي","V","e:Maher_AlMuaiqly_128kbps"],["Mahmoud Khalil Al-Husary","محمود خليل الحصري","C","e:Husary_128kbps"],["Minshawi","محمد صديق المنشاوي","V","e:Minshawy_Murattal_128kbps"],["Minshawy (Mujawwad)","محمد صديق المنشاوي (المجود)","V","e:Minshawy_Mujawwad_192kbps"],["Muhammad Ayyoub","محمد أيوب","V","e:Muhammad_Ayyoub_128kbps"],["Muhammad Jibreel","محمد جبريل","V","e:Muhammad_Jibreel_128kbps"],["Muhammad Siddiq al-Minshawi","محمد صديق المنشاوي (مرتل)","V","e:Minshawy_Murattal_128kbps"],["Muhammad Siddiq al-Minshawi (Kids Repeat)","محمد صديق المنشاوي (مع الترديد للأطفال)","C","e:Minshawy_Teacher_128kbps"],["Muhammad Zarami","محمد زرامی","C",""],["Noreen Siddiq","نورين محمد صديق","C",""],["Parhizgar","شهریار پرهیزگار","V","e:Parhizgar_48kbps"],["Salah Bukhatir","صلاح بو خاطر","C",""],["Saood bin Ibraaheem Ash-Shuraym","سعود الشريم","V","e:Saood_ash-Shuraym_128kbps"],["Shamshad Ali Khan","","V","c:ur.khan"],["Yasser Al Dosari","ياسر الدوسري","V","e:Yasser_Ad-Dussary_128kbps"],["Youssouf Leclerc","","V","c:fr.leclerc"]];
+// cüz başlangıçları [sure, ayet]
+const JS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const BAKED=[["tr.diyanet","Türkçe – Diyanet İşleri Başkanlığı"],["en.sahih","English – Sahih International"]];
+const S={lang:LS.get("lang","tr"),tr:LS.get("tr","tr.diyanet"),trName:LS.get("trName","Türkçe – Diyanet İşleri Başkanlığı"),q:LS.get("q",0),auto:LS.get("auto",true),awake:LS.get("awake",false),speed:LS.get("speed",1),view:LS.get("view",{t:"s",n:1}),rep:0,idx:0,done:LS.get("done",{}),mark:LS.get("mark",{}),skipTo:0};
+const t=k=>(I[S.lang]||I.en)[k]||I.en[k]||k;
+let DB=null,S0=[],L=[],EXT={},transEds=[],wl=null,mode="",tab="surah";
+const au=$("#au");
+// ---- veri ----
+async function jget(u){const c=await caches.open("hafiz-data");try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r.clone());return (await r.json()).data}catch(e){const r=await c.match(u);if(r)return (await r.json()).data;throw e}}
+function strip(w){return w.replace(/[\u064B-\u065F\u0670]/g,"")}
+function conv(ar,tr,en){const surahs=ar.surahs.map(s=>({n:s.number,name:s.name,en:s.englishName,ent:s.englishNameTranslation,ty:s.revelationType,c:s.ayahs.length}));const ayahs=[];
+ ar.surahs.forEach((s,i)=>s.ayahs.forEach((a,k)=>{let x=a.text;if(s.number!=1&&s.number!=9&&k==0){const w=x.split(" ");if(w.length>4&&strip(w[0])=="بسم")x=w.slice(4).join(" ")}ayahs.push([a.number,s.number,a.numberInSurah,a.juz,x,tr.surahs[i].ayahs[k].text,en.surahs[i].ayahs[k].text])}));return{surahs,ayahs}}
+function build(j){DB=j;S0=[];let c=0;j.surahs.forEach(s=>{S0[s.n]=c;c+=s.c})}
+async function loadDB(){
+ try{const r=await fetch("quran.json");if(r.ok){build(await r.json());return}}catch(e){}
+ const [ar,tr,en]=await Promise.all(["quran-uthmani","tr.diyanet","en.sahih"].map(e=>jget("https://api.alquran.cloud/v1/quran/"+e)));
+ build(conv(ar,tr,en))}
+const toA=r=>({n:r[0],s:r[1],a:r[2],j:r[3],ar:r[4],tr:r[5],en:r[6]});
+function range(v){let b,e;if(v.t=="s"){b=S0[v.n];e=b+DB.surahs[v.n-1].c}else{b=S0[JS[v.n-1][0]]+JS[v.n-1][1]-1;e=v.n<30?S0[JS[v.n][0]]+JS[v.n][1]-1:DB.ayahs.length}return[b,e]}
+const tx=a=>S.tr=="tr.diyanet"?a.tr:S.tr=="en.sahih"?a.en:((EXT[S.tr+":"+a.s]||[])[a.a-1]||"");
+async function ensureExt(){if(BAKED.some(b=>b[0]==S.tr))return;const ss=[...new Set(L.map(a=>a.s))];await Promise.all(ss.map(async s=>{const k=S.tr+":"+s;if(EXT[k])return;try{const d=await jget(`https://api.alquran.cloud/v1/surah/${s}/${S.tr}`);EXT[k]=d.ayahs.map(x=>x.text)}catch(e){EXT[k]=[]}}))}
+async function openView(v,start=0,play=false){
+ S.view=v;LS.set("view",v);const[b,e]=range(v);L=DB.ayahs.slice(b,e).map(toA);await ensureExt();
+ $("#sname b").textContent=v.t=="s"?DB.surahs[v.n-1].en:t("juz")+" "+v.n;
+ $("#scount").textContent=L.length+" "+t("verses");
+ $("#banner").style.display="none";
+ render();setAyah(Math.min(Math.max(start,0),L.length-1),play);if(start==0)$("#list").scrollTop=0}
+function render(){let prev=0,h="";
+ L.forEach((a,i)=>{if(S.view.t=="j"&&a.s!=prev){const s=DB.surahs[a.s-1];h+=`<div class="sh">${s.en} · ${s.name}</div>`}prev=a.s;const k=a.s+":"+a.a;
+ h+=`<div class="ay" id="a${i}"><div class="row"><span class="ci">${a.a}</span>
+ <button class="ci ${S.done[k]?"done":""}" onclick="tick(${i},this)">✓</button>
+ <button class="ci" onclick="bm(${i},this)">${S.mark[k]?"★":"☆"}</button>
+ <button class="ci" onclick="shr(${i})">⤴</button><span class="sp"></span>
+ <button class="ci" onclick="playAt(${i})" id="pb${i}">▶</button></div>
+ <div class="ar" lang="ar">${a.ar}</div><div class="tr">${tx(a)}</div></div>`});
+ $("#list").innerHTML=h}
+function tick(i,e){const a=L[i],k=a.s+":"+a.a;S.done[k]=!S.done[k];LS.set("done",S.done);e.classList.toggle("done")}
+function bm(i,e){const a=L[i],k=a.s+":"+a.a;S.mark[k]=!S.mark[k];LS.set("mark",S.mark);e.textContent=S.mark[k]?"★":"☆"}
+function shr(i){const a=L[i],x=a.ar+"\n"+tx(a)+`\n(${DB.surahs[a.s-1].en} ${a.s}:${a.a})`;navigator.share?navigator.share({text:x}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(x)}
+// ---- oynatıcı ----
+function setAyah(i,play){
+ S.idx=i;LS.set("idx",i);const a=L[i];if(!a)return;
+ document.querySelectorAll(".ay.on").forEach(e=>e.classList.remove("on"));
+ const el=$("#a"+i);if(el){el.classList.add("on");el.scrollIntoView({block:"center",behavior:"smooth"})}
+ $("#pn").textContent=DB.surahs[a.s-1].en+": "+a.a;
+ loadAudio(a,play);icons()}
+function skipTxt(n){return S.lang=="tr"?`Birkaç ayeti atladınız. ${n}. ayetten okumaya devam etmek ister misiniz?`:S.lang=="ar"?`لقد تخطيت بعض الآيات. هل تريد المتابعة من الآية ${n}؟`:`You skipped some verses. Continue from verse ${n}?`}
+function checkSkip(i){const f=L.findIndex(a=>!S.done[a.s+":"+a.a]);if(f>=0&&i-f>=2){S.skipTo=f;$("#bt").textContent=skipTxt(L[f].a);$("#bgo").textContent={tr:"Devam et",ar:"متابعة"}[S.lang]||"Continue";$("#banner").style.display="flex"}}
+function playAt(i){if(i==S.idx&&!au.paused){au.pause()}else if(i==S.idx){au.play().catch(()=>{})}else{checkSkip(i);setAyah(i,true)}}
+function icons(){const p=!au.paused;$("#pp").textContent=p?"⏸":"▶";document.querySelectorAll("[id^=pb]").forEach(b=>b.textContent="▶");const b=$("#pb"+S.idx);if(b)b.textContent=p?"⏸":"▶"}
+function nextView(d,play){const v=S.view,max=v.t=="s"?114:30,n=v.n+d;if(n<1||n>max)return;openView({t:v.t,n},0,play)}
+function goNext(){if(S.idx<L.length-1)return setAyah(S.idx+1,true);if(S.rep==1)return setAyah(0,true);nextView(1,true)}
+function goPrev(){if(S.idx>0)return setAyah(S.idx-1,true);if(S.rep==1)return setAyah(L.length-1,true);nextView(-1,true)}
+au.onended=()=>{const a=L[S.idx];if(a){S.done[a.s+":"+a.a]=1;LS.set("done",S.done);const e=document.querySelector(`#a${S.idx} .ci:nth-child(2)`);if(e)e.classList.add("done")}
+ if(S.rep==2){au.currentTime=0;au.play()}else goNext()};
+au.onplay=au.onpause=icons;
+au.ontimeupdate=()=>{$("#t1").textContent=fmt(au.currentTime);$("#seek").value=au.duration?au.currentTime/au.duration*100:0};
+au.onloadedmetadata=()=>$("#t2").textContent=fmt(au.duration);
+au.onerror=()=>{if(au.src.includes("/128/")){au.src=au.src.replace("/128/","/64/");au.play().catch(()=>{})}};
+function fmt(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+$("#seek").oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+$("#pp").onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+$("#next").onclick=()=>goNext();$("#prev").onclick=goPrev;
+$("#rep").onclick=()=>{S.rep=(S.rep+1)%3;$("#rep").style.color=S.rep?"#4fb3bf":"";$("#bd").style.display=S.rep==2?"flex":"none"};
+const SP=[0.5,0.75,1,1.25,1.5,2];
+function setSpeed(v){S.speed=v;LS.set("speed",v);au.playbackRate=v;au.defaultPlaybackRate=v;$("#spd").textContent=v+"x";$("#pop").style.display="none"}
+$("#spd").onclick=()=>{const p=$("#pop");p.innerHTML=SP.map(v=>`<button onclick="setSpeed(${v})">${v==S.speed?"✓ ":""}${v}x</button>`).join("");p.style.display=p.style.display=="block"?"none":"block"};
+$("#sname").onclick=()=>openModal(S.view.t=="j"?"juz":"surah");
+$("#bx").onclick=()=>$("#banner").style.display="none";
+$("#bgo").onclick=()=>{setAyah(S.skipTo,true);$("#banner").style.display="none"};
+$("#back").onclick=()=>history.length>1?history.back():0;
+// ---- ayarlar ----
+$("#gear").onclick=()=>{buildSet();$("#set").classList.add("show")};
+$("#sback").onclick=()=>$("#set").classList.remove("show");
+function buildSet(){
+ document.querySelector("[data-i=settings]").textContent=t("settings");
+ const langName=(LANGS.find(l=>l[0]==S.lang)||[0,S.lang])[1];
+ const C=[["▶",t("auto"),t("autoS"),"tg","auto"],["🔒",t("awake"),t("awakeS"),"tg","awake"],["🎙",t("qari"),Q[S.q][0],">","qari"],["⬇",t("dl"),t("dlS"),">","dl"],["🌐",t("lang"),langName,">","lang"],["🈯",t("tr"),S.trName,">","tr"],["◎",t("prog"),t("progV"),">",""],["🔔",t("notif"),t("notifV"),">",""],["📋",t("bug"),t("bugS"),">","mail"],["🌍",t("web"),t("webS"),"↗","web"],["👥",t("com"),t("comS"),"↗","com"],["★",t("rate"),t("rateS"),"↗","rate"]];
+ $("#cards").innerHTML=C.map(c=>`<div class="cd" onclick="act('${c[4]}')"><span class="ic">${c[0]}</span><div class="t"><div>${c[1]}</div><small>${c[2]}</small></div>${c[3]=="tg"?`<span class="tg ${S[c[4]]?"on":""}"></span>`:`<span style="font-size:24px">${c[3]==">"?"›":"↗"}</span>`}</div>`).join("")}
+async function act(k){
+ if(k=="auto"||k=="awake"){S[k]=!S[k];LS.set(k,S[k]);if(k=="awake")wake();buildSet()}
+ else if(k=="qari")openModal("qari");else if(k=="lang")openModal("lang");else if(k=="tr")openModal("tr");else if(k=="dl")openModal("dl");
+ else if(k=="mail")location.href="mailto:destek@example.com";
+ else if(k=="web")window.open("https://example.com","_blank");
+ else if(k=="com")window.open("https://t.me/","_blank");
+ else if(k=="rate")window.open("https://play.google.com/store","_blank")}
+async function wake(){try{if(S.awake&&navigator.wakeLock)wl=await navigator.wakeLock.request("screen");else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.awake)wake()});
+// ---- modal ----
+async function openModal(m){mode=m;if(m=="surah"||m=="juz")tab=m;$("#m").classList.add("show");
+ $("#tabs").style.display=(m=="surah"||m=="juz")?"flex":"none";
+ $("#tb1").textContent=t("surahs");$("#tb2").textContent=t("juzs");
+ $("#mt").textContent={qari:t("pick"),lang:t("lang"),tr:t("tr"),surah:t("surahs")+" / "+t("juzs"),juz:t("surahs")+" / "+t("juzs"),dl:t("dl")}[m];
+ $("#q").placeholder={qari:t("search"),lang:t("search"),tr:t("search"),surah:t("surah"),juz:t("surah"),dl:t("surah")}[m];$("#q").value="";
+ if(m=="tr"&&!transEds.length){try{transEds=await jget("https://api.alquran.cloud/v1/edition?format=text&type=translation")}catch(e){transEds=[]}}
+ if(m=="dl")await refreshHave();
+ fill()}
+$("#mx").onclick=()=>{mode="";$("#m").classList.remove("show")};
+$("#tb1").onclick=()=>{mode="surah";tab="surah";fill()};$("#tb2").onclick=()=>{mode="juz";tab="juz";fill()};
+$("#q").oninput=fill;
+const sel=ok=>ok?"✓":"›";
+function fill(){
+ const f=$("#q").value.toLowerCase().trim();let h="";
+ $("#tb1").classList.toggle("on",mode=="surah");$("#tb2").classList.toggle("on",mode=="juz");
+ const row=(n,a,b,tag,ok,fn)=>`<div class="it" onclick="${fn}"><span class="n">${n}</span><div class="t">${a}<small>${b||""}</small></div>${tag?`<span class="tag ${tag}">${tag=="V"?"Verse":"Chapter"}</span>`:""}<span style="font-size:24px;width:26px">${sel(ok)}</span></div>`;
+ if(mode=="qari")Q.forEach((q,i)=>{if((q[0]+q[1]).toLowerCase().includes(f))h+=row(i+1,q[0],q[1],q[2],i==S.q,`pickQ(${i})`)});
+ if(mode=="lang")LANGS.forEach(l=>{if(l[1].toLowerCase().includes(f)||l[0].includes(f))h+=row(l[0],l[1],"","",l[0]==S.lang,`pickL('${l[0]}')`)});
+ if(mode=="tr"){BAKED.forEach(b=>{if(b[1].toLowerCase().includes(f))h+=row(b[0].split(".")[0],b[1],"","",b[0]==S.tr,`pickT('${b[0]}','${b[1]}')`)});
+  transEds.forEach(e=>{if(BAKED.some(b=>b[0]==e.identifier))return;const nm=e.language+" "+e.name+" "+e.englishName;if(nm.toLowerCase().includes(f))h+=row(e.language,e.name,e.englishName,"",e.identifier==S.tr,`pickT('${e.identifier}','${(e.language+" – "+e.name).replace(/'/g,"")}')`)})}
+ if(mode=="surah")DB.surahs.forEach(s=>{if((s.en+s.name+s.n+s.ent).toLowerCase().includes(f))h+=row(s.n,s.en,`${s.name} · ${s.c} ${t("verses")}`,"",S.view.t=="s"&&S.view.n==s.n,`pickS(${s.n})`)});
+ if(mode=="juz")JS.forEach((j,i)=>{const n=i+1,s=DB.surahs[j[0]-1];if((`${t("juz")} ${n} ${s.en}`).toLowerCase().includes(f))h+=row(n,`${t("juz")} ${n}`,`${s.en} ${j[0]}:${j[1]}`,"",S.view.t=="j"&&S.view.n==n,`pickJ(${n})`)});
+ if(mode=="dl"){h+=`<div class="it" onclick="dlAll()"><div class="t">${T2().all}<small>${Q[S.q][0]}</small></div><span style="font-size:24px">⤓</span></div>`;DB.surahs.forEach(s=>{if((s.en+s.name+s.n).toLowerCase().includes(f)){const c=cnt(s.n);h+=`<div class="it" onclick="dlToggle(${s.n})"><span class="n">${s.n}</span><div class="t">${s.en}<small id="ds${s.n}">${c}/${s.c}</small></div><span style="font-size:24px;width:26px">${busy[s.n]?"…":c==s.c?"✓":"⤓"}</span></div>`}})}
+ $("#mb").innerHTML=h}
+function pickQ(i){S.q=i;LS.set("q",i);$("#m").classList.remove("show");mode="";buildSet();if(!Q[i][3])alert(S.lang=="tr"?"Bu kâri için ses kaynağı bağlı değil; geçici olarak Alafasy çalınır.":"No audio source for this reciter; Alafasy will play instead.");setAyah(S.idx,!au.paused)}
+function pickL(l){S.lang=l;LS.set("lang",l);document.documentElement.dir=l=="ar"?"rtl":"ltr";document.documentElement.lang=l;$("#m").classList.remove("show");mode="";openViewKeep();buildSet()}
+async function pickT(id,n){S.tr=id;S.trName=n;LS.set("tr",id);LS.set("trName",n);$("#m").classList.remove("show");mode="";await openViewKeep();buildSet()}
+function openViewKeep(){return openView(S.view,S.idx,false)}
+function pickS(n){$("#m").classList.remove("show");mode="";openView({t:"s",n},0,S.auto)}
+function pickJ(n){$("#m").classList.remove("show");mode="";openView({t:"j",n},0,S.auto)}
+// ---- ses depolama / çevrimdışı ----
+const pad=n=>String(n).padStart(3,"0");
+const NAT=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+const FS=()=>Capacitor.Plugins.Filesystem;
+const T2=()=>S.lang=="tr"?{all:"Tümünü indir",del:"Bu surenin indirilenleri silinsin mi?",err:"İndirme başarısız. Bağlantını kontrol et."}:{all:"Download all",del:"Delete this surah's downloads?",err:"Download failed. Check your connection."};
+const srcOf=q=>Q[q][3]||"e:Alafasy_128kbps";
+function urlOf(q,s,a){const sr=srcOf(q);return sr[0]=="c"?`https://cdn.islamic.network/quran/audio/128/${sr.slice(2)}/${S0[s]+a}.mp3`:`https://everyayah.com/data/${sr.slice(2)}/${pad(s)}${pad(a)}.mp3`}
+const idOf=(q,s,a)=>srcOf(q).slice(2).replace(/[^\w-]/g,"_")+"_"+pad(s)+pad(a);
+const ST={
+ async list(){const o=new Set();try{if(NAT()){const r=await FS().readdir({path:"hafiz",directory:"DATA"});r.files.forEach(f=>o.add((f.name||f).replace(".mp3","")))}else{const c=await caches.open("hafiz-audio");(await c.keys()).forEach(r=>o.add(r.url.split("/").pop()))}}catch(e){}return o},
+ async get(id){try{if(NAT()){const p={path:"hafiz/"+id+".mp3",directory:"DATA"};await FS().stat(p);return Capacitor.convertFileSrc((await FS().getUri(p)).uri)}const c=await caches.open("hafiz-audio");const r=await c.match("https://hafiz.local/"+id);return r?URL.createObjectURL(await r.blob()):null}catch(e){return null}},
+ async put(id,url){if(NAT()){await FS().downloadFile({url,path:"hafiz/"+id+".mp3",directory:"DATA",recursive:true});return}const r=await fetch(url);if(!r.ok)throw 0;await(await caches.open("hafiz-audio")).put("https://hafiz.local/"+id,r)},
+ async del(id){try{if(NAT())await FS().deleteFile({path:"hafiz/"+id+".mp3",directory:"DATA"});else await(await caches.open("hafiz-audio")).delete("https://hafiz.local/"+id)}catch(e){}}
+};
+let tok=0,have=new Set(),cur=null,busy={};
+async function loadAudio(a,play){const my=++tok;const src=await ST.get(idOf(S.q,a.s,a.a));if(my!=tok)return;if(cur){URL.revokeObjectURL(cur);cur=null}if(src&&src.startsWith("blob:"))cur=src;au.src=src||urlOf(S.q,a.s,a.a);au.playbackRate=S.speed;if(play)au.play().catch(()=>{})}
+async function refreshHave(){have=await ST.list()}
+function cnt(s){let c=0;const n=DB.surahs[s-1].c;for(let a=1;a<=n;a++)if(have.has(idOf(S.q,s,a)))c++;return c}
+async function dlSurah(s){if(busy[s])return true;busy[s]=1;const n=DB.surahs[s-1].c;
+ for(let a=1;a<=n&&busy[s]==1;a++){const id=idOf(S.q,s,a),u=urlOf(S.q,s,a);
+  if(!have.has(id)){try{await ST.put(id,u);have.add(id)}catch(e){await ST.del(id);try{await ST.put(id,u.replace("/128/","/64/"));have.add(id)}catch(e2){await ST.del(id);busy[s]=-1}}}
+  if(a%5==0||a==n){const e=$("#ds"+s);if(e)e.textContent=cnt(s)+"/"+n}}
+ const ok=busy[s]!=-1;delete busy[s];if(mode=="dl")fill();if(!ok)alert(T2().err);return ok}
+async function dlToggle(s){if(busy[s]){busy[s]=2;return}await refreshHave();const n=DB.surahs[s-1].c;
+ if(cnt(s)==n){if(confirm(T2().del)){for(let a=1;a<=n;a++){await ST.del(idOf(S.q,s,a));have.delete(idOf(S.q,s,a))}fill()}}else{fill();dlSurah(s)}}
+async function dlAll(){await refreshHave();for(let s=1;s<=114&&mode=="dl";s++){if(!(await dlSurah(s)))break}}
+$("#dlcur").onclick=async()=>{await refreshHave();dlSurah(L[S.idx]?L[S.idx].s:1)};
+// ---- arka plan / medya oturumu ----
+const BG=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BackgroundMode;
+async function bgInit(){const B=BG();if(!B)return;try{await B.setSettings({title:"Hafız Yusuf",text:"Kur'an-ı Kerim dinleniyor",silent:false,resume:true,hidden:false,color:"4fb3bf"});await B.enable();B.addListener("appInBackground",()=>{try{B.disableWebViewOptimizations()}catch(e){}})}catch(e){}}
+function mediaMeta(){if(!("mediaSession" in navigator))return;try{const a=L[S.idx];navigator.mediaSession.metadata=new MediaMetadata({title:a?DB.surahs[a.s-1].en+" : "+a.a:"",artist:Q[S.q][0],album:"Hafız Yusuf"})}catch(e){}}
+if("mediaSession" in navigator){const M=navigator.mediaSession;[["play",()=>au.play()],["pause",()=>au.pause()],["nexttrack",()=>goNext()],["previoustrack",()=>goPrev()],["seekto",d=>{au.currentTime=d.seekTime}]].forEach(([k,f])=>{try{M.setActionHandler(k,f)}catch(e){}})}
+au.addEventListener("play",()=>{if("mediaSession" in navigator)navigator.mediaSession.playbackState="playing";mediaMeta()});
+au.addEventListener("pause",()=>{if("mediaSession" in navigator)navigator.mediaSession.playbackState="paused"});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&NAT()&&BG()&&!au.paused)setTimeout(()=>{if(au.paused&&!au.ended)au.play().catch(()=>{})},400)});
+// ---- başlat ----
+(async()=>{bgInit();setSpeed(S.speed);document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";
+ try{await loadDB()}catch(e){$("#list").textContent=S.lang=="tr"?"Veri yüklenemedi. İnternete bağlanıp uygulamayı tekrar aç.":"Could not load data. Connect to the internet and reopen.";return}
+ await openView(S.view,LS.get("idx",0),false);if(S.awake)wake()})();
+</script></body></html>
